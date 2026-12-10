@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>젤다의 전설: 왕국의 눈물 몬스터 공략 챗봇</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            margin: 40px;
+            background-color: #ffffff;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #000000;
+        }
+        .search-container {
+            display: flex;
+            gap: 10px;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            outline: none;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 16px;
+            background-color: #efefef;
+            border: 1px solid #999;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e2e2e2;
+        }
+        .result-box {
+            max-width: 750px;
+            min-height: 100px;
+            background-color: #f4f4f4;
+            padding: 35px 40px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #222;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>젤다의 전설: 왕국의 눈물 몬스터 공략 챗봇</h1>
+
+    <div class="search-container">
+        <input type="text" id="questionInput" placeholder="몬스터 이름이나 공략 질문을 입력하세요. (예: 라이넬 공략)" onkeypress="if(event.keyCode==13) sendQuestion()">
+        <button onclick="sendQuestion()">질문 전송</button>
+    </div>
+
+    <div class="result-box" id="answerBox">서버의 답변이 여기에 표시됩니다.</div>
+
+    <script>
+        async function sendQuestion() {
+            const input = document.getElementById('questionInput');
+            const answerBox = document.getElementById('answerBox');
+            const question = input.value.trim();
+
+            if (!question) {
+                alert("몬스터 이름이나 질문을 입력해주세요!");
+                return;
+            }
+
+            answerBox.innerText = "몬스터 공략 데이터를 검색 중입니다...";
+
+            try {
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+                const data = await response.json();
+                answerBox.innerText = data.answer;
+            } catch (error) {
+                answerBox.innerText = "서버 통신 중 오류가 발생했습니다.";
+            }
+        }
+    </script>
+
+</body>
+</html>

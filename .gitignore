@@ -1,0 +1,4 @@
+.venv/
+m09_rag_web_service/.env
+__pycache__/
+.idea/
